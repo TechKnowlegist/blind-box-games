@@ -9,10 +9,18 @@ haptic-findable mini-games) because a game that mattered went away.
 ## Games
 
 - **Bubbles** — invisible bubbles drift around the screen. Drag a finger to
-  search; haptic buzzing gets stronger the closer you are ("hot/cold").
-  Lift your finger on a bubble to pop it. 30 seconds on the clock, +1 second
-  per pop, a ticking warning under 5 seconds, and the final score is shown
-  on screen and spoken aloud.
+  search; haptic buzzing gets stronger the closer you are ("hot/cold"),
+  nothing at all when you're far from any bubble. Lift your finger where you
+  felt it, then tap that same spot to pop it — a plain lift doesn't pop by
+  itself, it just marks where you want to confirm. Popping plays a short
+  tone and a brief expanding ring at that spot (the only thing ever drawn —
+  bubbles themselves never render). 30 seconds on the clock, +1 second per
+  pop, a ticking warning under 5 seconds, and the final score is shown on
+  screen and spoken aloud.
+
+Planned next: Ping-Pong (accelerometer flick/return volley), Tap Tap (hit an
+exact random count within a few seconds), and a rotate-to-feel-the-click
+combination lock — not built yet.
 
 More games get added to the menu over time — each new one is just a new
 entry in `GameMenuView.swift`.

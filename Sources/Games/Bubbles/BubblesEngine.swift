@@ -10,6 +10,12 @@ final class BubblesEngine: ObservableObject {
         case finished
     }
 
+    struct PopEffect: Identifiable {
+        let id = UUID()
+        let position: CGPoint
+        let createdAt: Date
+    }
+
     static let startingTime: Double = 30
     static let bonusPerPop: Double = 1
     static let warningThreshold: Int = 5
@@ -19,23 +25,34 @@ final class BubblesEngine: ObservableObject {
     static let popRadius: CGFloat = 36
     static let minTickInterval: Double = 0.05
     static let maxTickInterval: Double = 0.55
+    // Lifting your finger just pauses the search — it marks a spot. A
+    // separate, quick follow-up tap near that same spot within this window
+    // is what actually confirms the pop, matching the original's two-step
+    // "feel it, then tap exactly there" motion instead of popping on release.
+    static let popConfirmRadius: CGFloat = 40
+    static let popConfirmWindow: Double = 1.0
+    static let popEffectLifetime: Double = 0.6
 
     @Published private(set) var phase: Phase = .intro
     @Published private(set) var bubbles: [Bubble] = []
     @Published private(set) var timeRemaining: Double = BubblesEngine.startingTime
     @Published private(set) var score: Int = 0
     @Published private(set) var finalAnnouncement: String = ""
+    @Published private(set) var popEffects: [PopEffect] = []
 
     private let haptics = HapticsConductor()
     private let speech = SpeechAnnouncer()
+    private let sounds = SoundEffects()
     private var playfield: CGSize = .zero
     private var lastWarningSecond = Int.max
     private var timeSinceLastProximityTick: Double = .infinity
+    private var armedPopLocation: CGPoint?
+    private var armedPopExpiresAt: Date?
     private var timer: AnyCancellable?
 
     func presentIntro() {
         phase = .intro
-        speech.speak("Bubbles. Drag your finger around the screen. When the buzzing gets stronger, a bubble is close. Tap to pop it. Each pop adds a second to your time. You have thirty seconds. Starting now.")
+        speech.speak("Bubbles. Drag your finger around the screen. The buzzing gets stronger the closer you are to a bubble. Lift your finger, then tap that same spot to pop it. Each pop adds a second to your time. You have thirty seconds. Starting now.")
     }
 
     func startRound(in size: CGSize) {
@@ -45,6 +62,9 @@ final class BubblesEngine: ObservableObject {
         score = 0
         lastWarningSecond = Int.max
         timeSinceLastProximityTick = .infinity
+        armedPopLocation = nil
+        armedPopExpiresAt = nil
+        popEffects = []
         phase = .playing
 
         timer = Timer.publish(every: 1.0 / 60.0, on: .main, in: .common)
@@ -66,17 +86,38 @@ final class BubblesEngine: ObservableObject {
         }
     }
 
-    func attemptPop(at point: CGPoint) {
+    // Called when the finger lifts off, whether that lift ends a search
+    // drag or is itself the quick confirm-tap. `wasTap` tells us which.
+    func handleLift(at point: CGPoint, wasTap: Bool) {
         guard phase == .playing else { return }
+
+        if wasTap,
+           let anchor = armedPopLocation,
+           let expiresAt = armedPopExpiresAt,
+           Date() < expiresAt,
+           hypot(anchor.x - point.x, anchor.y - point.y) <= Self.popConfirmRadius {
+            attemptPop(at: anchor)
+            armedPopLocation = nil
+            armedPopExpiresAt = nil
+        } else {
+            armedPopLocation = point
+            armedPopExpiresAt = Date().addingTimeInterval(Self.popConfirmWindow)
+        }
+    }
+
+    private func attemptPop(at point: CGPoint) {
         guard let index = bubbles.firstIndex(where: {
             hypot($0.position.x - point.x, $0.position.y - point.y) <= Self.popRadius
         }) else { return }
 
+        let poppedPosition = bubbles[index].position
         bubbles.remove(at: index)
         bubbles.append(spawnBubble())
         score += 1
         timeRemaining = min(timeRemaining + Self.bonusPerPop, Self.startingTime + 60)
         haptics.playPop()
+        sounds.playPop()
+        popEffects.append(PopEffect(position: poppedPosition, createdAt: Date()))
     }
 
     private func tick(dt: Double) {
@@ -111,11 +152,16 @@ final class BubblesEngine: ObservableObject {
         while bubbles.count < Self.targetBubbleCount {
             bubbles.append(spawnBubble())
         }
+
+        let effectCutoff = now.addingTimeInterval(-Self.popEffectLifetime)
+        popEffects.removeAll { $0.createdAt < effectCutoff }
     }
 
     private func endRound() {
         timer?.cancel()
         timer = nil
+        armedPopLocation = nil
+        armedPopExpiresAt = nil
         phase = .finished
         finalAnnouncement = "Time's up. You popped \(score) bubble\(score == 1 ? "" : "s")."
         speech.speak(finalAnnouncement)
