@@ -1,0 +1,33 @@
+name: BlindBoxGames
+options:
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    CODE_SIGN_STYLE: Automatic
+    TARGETED_DEVICE_FAMILY: "1"
+targets:
+  BlindBoxGames:
+    type: application
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: Sources
+        excludes:
+          - Info.plist
+    info:
+      path: Sources/Info.plist
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.gavin.blindboxgames
+schemes:
+  BlindBoxGames:
+    build:
+      targets:
+        BlindBoxGames: all
+    run:
+      config: Debug
+    archive:
+      config: Release
