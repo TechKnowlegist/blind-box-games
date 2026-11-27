@@ -146,6 +146,7 @@ jobs:
                 "versionDescription": "Automatic build from commit ${GITHUB_SHA::7}.",
                 "downloadURL": "https://github.com/${GITHUB_REPOSITORY}/releases/download/latest/BlindBoxGames.ipa",
                 "localizedDescription": "Accessible, audio-first mini-game collection for blind and low-vision players. First game: Bubbles.",
+                "iconURL": "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/main/icon.png",
                 "size": ${IPA_SIZE}
               }
             ]
