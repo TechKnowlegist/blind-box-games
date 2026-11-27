@@ -10,10 +10,18 @@ final class SoundEffects {
     private let engine = AVAudioEngine()
     private let player = AVAudioPlayerNode()
     private let sampleRate: Double = 44100
+    // Connecting with a nil format lets the engine infer one from the
+    // mixer (typically stereo) — but every buffer below is built mono,
+    // and scheduling a mono buffer against a stereo-connected node throws
+    // an NSException (crashed Bubbles' pop and Ping-Pong's start). Using
+    // one explicit mono format for both the connection and every buffer
+    // guarantees they always match.
+    private let format: AVAudioFormat
 
     init() {
+        format = AVAudioFormat(standardFormatWithSampleRate: sampleRate, channels: 1)!
         engine.attach(player)
-        engine.connect(player, to: engine.mainMixerNode, format: nil)
+        engine.connect(player, to: engine.mainMixerNode, format: format)
         try? engine.start()
     }
 
@@ -39,10 +47,7 @@ final class SoundEffects {
 
     func playTone(startFrequency: Double, endFrequency: Double, duration: Double, pan: Float = 0, volume: Float = 0.4) {
         let frameCount = AVAudioFrameCount(sampleRate * duration)
-        guard
-            let format = AVAudioFormat(standardFormatWithSampleRate: sampleRate, channels: 1),
-            let buffer = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: frameCount)
-        else { return }
+        guard let buffer = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: frameCount) else { return }
 
         buffer.frameLength = frameCount
         let channel = buffer.floatChannelData![0]
@@ -54,7 +59,15 @@ final class SoundEffects {
             channel[frame] = Float(sin(2 * Double.pi * frequency * t)) * envelope * volume
         }
 
-        if !engine.isRunning { try? engine.start() }
+        if !engine.isRunning {
+            try? engine.start()
+        }
+        // scheduleBuffer throws an uncatchable NSException if the engine
+        // isn't actually running — never call it on a guess.
+        guard engine.isRunning else {
+            print("BlindBoxGames — audio engine not running, skipping tone")
+            return
+        }
         player.pan = pan
         player.scheduleBuffer(buffer, at: nil, options: [])
         if !player.isPlaying { player.play() }

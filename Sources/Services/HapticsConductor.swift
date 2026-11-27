@@ -30,11 +30,14 @@ final class HapticsConductor {
     }
 
     func playPop() {
-        playTransient(intensity: 1.0, sharpness: 0.9)
+        // A single instantaneous transient read as too weak to feel
+        // reliably — a short sustained pulse at max intensity is a much
+        // more noticeable, unmistakable buzz.
+        playContinuous(intensity: 1.0, sharpness: 0.7, duration: 0.18)
     }
 
     func playTimeWarning() {
-        playTransient(intensity: 0.7, sharpness: 1.0)
+        playContinuous(intensity: 1.0, sharpness: 1.0, duration: 0.12)
     }
 
     func playTransient(intensity: Float, sharpness: Float) {
@@ -47,6 +50,25 @@ final class HapticsConductor {
             ],
             relativeTime: 0
         )
+        play(event)
+    }
+
+    func playContinuous(intensity: Float, sharpness: Float, duration: Double) {
+        guard supportsHaptics, let engine else { return }
+        let event = CHHapticEvent(
+            eventType: .hapticContinuous,
+            parameters: [
+                CHHapticEventParameter(parameterID: .hapticIntensity, value: intensity),
+                CHHapticEventParameter(parameterID: .hapticSharpness, value: sharpness),
+            ],
+            relativeTime: 0,
+            duration: duration
+        )
+        play(event)
+    }
+
+    private func play(_ event: CHHapticEvent) {
+        guard supportsHaptics, let engine else { return }
         do {
             let pattern = try CHHapticPattern(events: [event], parameters: [])
             let player = try engine.makePlayer(with: pattern)
