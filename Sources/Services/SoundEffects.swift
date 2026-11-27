@@ -45,6 +45,21 @@ final class SoundEffects {
         playTone(startFrequency: frequency, endFrequency: frequency, duration: duration, pan: pan, volume: volume)
     }
 
+    // Ping Pong's three distinct cues — a soft serve, a sharper "ball's in
+    // range now" alert, and a percussive paddle "thwock" on a real hit —
+    // so each moment is tellable apart by ear, not just three beeps.
+    func playServe(pan: Float = 0) {
+        playTone(startFrequency: 600, endFrequency: 600, duration: 0.05, pan: pan, volume: 0.3)
+    }
+
+    func playBallApproach(pan: Float = 0) {
+        playTone(startFrequency: 400, endFrequency: 900, duration: 0.1, pan: pan, volume: 0.35)
+    }
+
+    func playPaddleHit(pan: Float = 0) {
+        playPercussive(frequency: 950, duration: 0.09, pan: pan, volume: 0.55)
+    }
+
     func playTone(startFrequency: Double, endFrequency: Double, duration: Double, pan: Float = 0, volume: Float = 0.4) {
         let frameCount = AVAudioFrameCount(sampleRate * duration)
         guard let buffer = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: frameCount) else { return }
@@ -58,7 +73,30 @@ final class SoundEffects {
             let envelope = Float(1.0 - progress)
             channel[frame] = Float(sin(2 * Double.pi * frequency * t)) * envelope * volume
         }
+        schedule(buffer, pan: pan)
+    }
 
+    // A sharper, more percussive "knock" than playTone's soft linear
+    // fade-out — an exponential decay plus a quiet overtone reads much
+    // closer to a physical paddle hit than a plain sine sweep.
+    private func playPercussive(frequency: Double, duration: Double, pan: Float, volume: Float) {
+        let frameCount = AVAudioFrameCount(sampleRate * duration)
+        guard let buffer = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: frameCount) else { return }
+
+        buffer.frameLength = frameCount
+        let channel = buffer.floatChannelData![0]
+        for frame in 0..<Int(frameCount) {
+            let t = Double(frame) / sampleRate
+            let progress = t / duration
+            let envelope = Float(exp(-6.0 * progress))
+            let fundamental = Float(sin(2 * Double.pi * frequency * t))
+            let overtone = Float(sin(2 * Double.pi * frequency * 2 * t)) * 0.3
+            channel[frame] = (fundamental + overtone) * envelope * volume
+        }
+        schedule(buffer, pan: pan)
+    }
+
+    private func schedule(_ buffer: AVAudioPCMBuffer, pan: Float) {
         if !engine.isRunning {
             try? engine.start()
         }

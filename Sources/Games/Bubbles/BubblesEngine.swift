@@ -129,6 +129,10 @@ final class BubblesEngine: ObservableObject {
         if secondsLeft <= Self.warningThreshold, secondsLeft != lastWarningSecond, secondsLeft > 0 {
             lastWarningSecond = secondsLeft
             haptics.playTimeWarning()
+            // An audible tick alongside the haptic — otherwise the
+            // countdown warning and a bubble pop feel too similar to
+            // tell apart by feel alone.
+            sounds.playTick()
         }
 
         if timeRemaining <= 0 {

@@ -36,11 +36,14 @@ struct TapTapGameView: View {
         .padding()
     }
 
+    @State private var pulseScale: CGFloat = 1.0
+
     private var playingArea: some View {
         VStack {
             Text("\(engine.tapCount)")
                 .font(.system(size: 60, weight: .bold, design: .rounded))
                 .foregroundStyle(.white)
+                .scaleEffect(pulseScale)
                 .accessibilityHidden(true)
             Spacer()
         }
@@ -49,6 +52,10 @@ struct TapTapGameView: View {
         .accessibilityLabel("Tap area")
         .accessibilityDirectTouch(true)
         .onTapGesture { engine.registerTap() }
+        .onChange(of: engine.pulseID) { _, _ in
+            withAnimation(.easeOut(duration: 0.1)) { pulseScale = 1.35 }
+            withAnimation(.easeOut(duration: 0.15).delay(0.1)) { pulseScale = 1.0 }
+        }
     }
 
     private var finishedOverlay: some View {

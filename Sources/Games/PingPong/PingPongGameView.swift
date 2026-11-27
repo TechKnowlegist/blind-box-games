@@ -22,7 +22,7 @@ struct PingPongGameView: View {
             Text("Ping Pong")
                 .font(.largeTitle.bold())
                 .foregroundStyle(.white)
-            Text("Hold the phone normally. Flick it forward the instant you feel the ball coming to return it.")
+            Text("Hold the phone normally. Wait until the ball's actually close, then flick it forward. Too early and you'll swing and miss.")
                 .font(.title3)
                 .multilineTextAlignment(.center)
                 .foregroundStyle(.white.opacity(0.85))
@@ -36,16 +36,31 @@ struct PingPongGameView: View {
         .padding()
     }
 
+    @State private var hitFlash: CGFloat = 1.0
+
     private var playingArea: some View {
-        VStack {
+        VStack(spacing: 28) {
             Text("\(engine.streak)")
                 .font(.system(size: 60, weight: .bold, design: .rounded))
                 .foregroundStyle(.white)
                 .accessibilityHidden(true)
+            Circle()
+                .fill(engine.isHittable ? Color.white : Color.white.opacity(0.25))
+                .frame(
+                    width: 36 + CGFloat(engine.approachProgress) * 70,
+                    height: 36 + CGFloat(engine.approachProgress) * 70
+                )
+                .scaleEffect(hitFlash)
+                .accessibilityHidden(true)
             Spacer()
         }
+        .padding(.top, 60)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .accessibilityLabel("Rally in progress. Flick your phone forward to return the ball.")
+        .onChange(of: engine.hitPulse) { _, _ in
+            withAnimation(.easeOut(duration: 0.1)) { hitFlash = 1.6 }
+            withAnimation(.easeOut(duration: 0.15).delay(0.1)) { hitFlash = 1.0 }
+        }
     }
 
     private var finishedOverlay: some View {

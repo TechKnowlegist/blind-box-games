@@ -17,6 +17,7 @@ final class TapTapEngine: ObservableObject {
     @Published private(set) var tapCount: Int = 0
     @Published private(set) var timeRemaining: Double = TapTapEngine.roundDuration
     @Published private(set) var finalAnnouncement: String = ""
+    @Published private(set) var pulseID: Int = 0
 
     private let haptics = HapticsConductor()
     private let speech = SpeechAnnouncer()
@@ -43,6 +44,7 @@ final class TapTapEngine: ObservableObject {
     func registerTap() {
         guard phase == .playing else { return }
         tapCount += 1
+        pulseID += 1
         haptics.playTransient(intensity: 0.5, sharpness: 0.6)
     }
 
