@@ -113,6 +113,7 @@ jobs:
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" \
             MARKETING_VERSION="${GITHUB_SHA::7}" \
+            CURRENT_PROJECT_VERSION="${GITHUB_RUN_NUMBER}" \
             build
 
       - name: Package the .app into an .ipa
