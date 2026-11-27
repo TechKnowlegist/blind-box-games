@@ -40,10 +40,13 @@ haptic-findable mini-games) because a game that mattered went away.
 - **Hoops** — a haptic/audio pulse swings from weak to strong and back on a
   steady cycle; tap right at its peak to make the shot. Each make shortens
   and speeds up the cycle for the next one.
+- **Knock Back** — feel a short haptic rhythm play out, then tap it back —
+  same number of taps *and* the same timing between them, not just the
+  count. Each round the rhythm gets one tap longer.
 
 More games get added to the menu over time — each new one is just a new
 entry in `GameMenuView.swift`. Nothing else is currently planned beyond
-these eight.
+these nine.
 
 ## Accessibility design
 

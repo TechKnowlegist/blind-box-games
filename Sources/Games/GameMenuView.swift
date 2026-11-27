@@ -51,6 +51,11 @@ struct GameMenuView: View {
             subtitle: "Tap when the pulse feels strongest to make the shot",
             destination: AnyView(HoopsGameView())
         ),
+        GameEntry(
+            title: "Knock Back",
+            subtitle: "Feel the rhythm, then tap it back — count and timing both",
+            destination: AnyView(KnockBackGameView())
+        ),
     ]
 
     var body: some View {
