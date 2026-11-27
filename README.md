@@ -18,24 +18,32 @@ haptic-findable mini-games) because a game that mattered went away.
   pop, a ticking warning under 5 seconds, and the final score is shown on
   screen and spoken aloud.
 
-Planned next (not built yet):
-- **Ping-Pong** — accelerometer flick/return volley against a CPU opponent.
-- **Tap Tap** — hit an exact random count of taps within a few seconds; off
-  by even one in either direction ends the round.
-- **Combination Lock** — rotate the phone to feel small clicks, hold for
-  three seconds on the big one, three times, as fast as you can.
-- **Echo Hallway** — an audio ping's echo tells you how close a wall ahead
-  is; move forward without bumping it as the hallway gets trickier.
-- **Heartbeat** — hold still while a haptic heartbeat plays and gradually
-  speeds up; tap the instant its rhythm changes. Scored on reaction time.
-- **Shell Game** — find which of three shuffled "cups" (screen zones) hides
-  the ball, tracking the shuffle by sound/haptic alone.
-- **Hoops** — a haptic pulse swings back and forth, getting stronger toward
-  its peak; tap to shoot right at the strongest point. Scored on longest
-  streak of makes in a row.
+- **Tap Tap** — hear a random number (5–20), tap exactly that many times
+  within 5 seconds. Off by even one, in either direction, ends the round.
+- **Combination Lock** — rotate the phone to feel small clicks as you turn,
+  a stronger click on the right spot; hold three seconds there, three times,
+  as fast as you can. Uses relative device rotation, not the compass, so it
+  needs no calibration.
+- **Ping Pong** — flick the phone forward the instant you feel/hear the ball
+  arriving to return it; the return window shrinks as your rally streak
+  grows. Uses a sudden-acceleration "flick" detector, not a precise swing
+  direction.
+- **Echo Hallway** — an audio ping's pitch and echo delay tell you how close
+  the wall ahead is; tap to step forward only when it sounds clear. Each
+  successful step narrows the safe range for the next one.
+- **Heartbeat** — hold still while a haptic heartbeat plays at a steady
+  rhythm; tap the instant it speeds up. Tapping before the change ends the
+  round instead of scoring — reaction time only counts after the real change.
+- **Shell Game** — a ball starts in one of three zones (left/middle/right,
+  by panned tone), then shuffles between them several times with panned
+  move sounds; track it by ear and tap where it ended up.
+- **Hoops** — a haptic/audio pulse swings from weak to strong and back on a
+  steady cycle; tap right at its peak to make the shot. Each make shortens
+  and speeds up the cycle for the next one.
 
 More games get added to the menu over time — each new one is just a new
-entry in `GameMenuView.swift`.
+entry in `GameMenuView.swift`. Nothing else is currently planned beyond
+these eight.
 
 ## Accessibility design
 

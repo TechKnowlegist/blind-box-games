@@ -16,6 +16,41 @@ struct GameMenuView: View {
             subtitle: "Find and pop hidden bubbles before time runs out",
             destination: AnyView(BubblesGameView())
         ),
+        GameEntry(
+            title: "Tap Tap",
+            subtitle: "Tap the exact number you're told, before time's up",
+            destination: AnyView(TapTapGameView())
+        ),
+        GameEntry(
+            title: "Combination Lock",
+            subtitle: "Rotate to feel the clicks, hold on the right one",
+            destination: AnyView(CombinationLockGameView())
+        ),
+        GameEntry(
+            title: "Ping Pong",
+            subtitle: "Flick your phone to return the ball, keep the rally going",
+            destination: AnyView(PingPongGameView())
+        ),
+        GameEntry(
+            title: "Echo Hallway",
+            subtitle: "Listen to the echo, step forward only when it's clear",
+            destination: AnyView(EchoHallwayGameView())
+        ),
+        GameEntry(
+            title: "Heartbeat",
+            subtitle: "Hold still, tap the instant the rhythm changes",
+            destination: AnyView(HeartbeatGameView())
+        ),
+        GameEntry(
+            title: "Shell Game",
+            subtitle: "Track the ball through the shuffle by ear",
+            destination: AnyView(ShellGameView())
+        ),
+        GameEntry(
+            title: "Hoops",
+            subtitle: "Tap when the pulse feels strongest to make the shot",
+            destination: AnyView(HoopsGameView())
+        ),
     ]
 
     var body: some View {

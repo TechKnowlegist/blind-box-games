@@ -37,7 +37,7 @@ final class HapticsConductor {
         playTransient(intensity: 0.7, sharpness: 1.0)
     }
 
-    private func playTransient(intensity: Float, sharpness: Float) {
+    func playTransient(intensity: Float, sharpness: Float) {
         guard supportsHaptics, let engine else { return }
         let event = CHHapticEvent(
             eventType: .hapticTransient,
