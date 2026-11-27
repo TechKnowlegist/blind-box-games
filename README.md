@@ -18,9 +18,21 @@ haptic-findable mini-games) because a game that mattered went away.
   pop, a ticking warning under 5 seconds, and the final score is shown on
   screen and spoken aloud.
 
-Planned next: Ping-Pong (accelerometer flick/return volley), Tap Tap (hit an
-exact random count within a few seconds), and a rotate-to-feel-the-click
-combination lock — not built yet.
+Planned next (not built yet):
+- **Ping-Pong** — accelerometer flick/return volley against a CPU opponent.
+- **Tap Tap** — hit an exact random count of taps within a few seconds; off
+  by even one in either direction ends the round.
+- **Combination Lock** — rotate the phone to feel small clicks, hold for
+  three seconds on the big one, three times, as fast as you can.
+- **Echo Hallway** — an audio ping's echo tells you how close a wall ahead
+  is; move forward without bumping it as the hallway gets trickier.
+- **Heartbeat** — hold still while a haptic heartbeat plays and gradually
+  speeds up; tap the instant its rhythm changes. Scored on reaction time.
+- **Shell Game** — find which of three shuffled "cups" (screen zones) hides
+  the ball, tracking the shuffle by sound/haptic alone.
+- **Hoops** — a haptic pulse swings back and forth, getting stronger toward
+  its peak; tap to shoot right at the strongest point. Scored on longest
+  streak of makes in a row.
 
 More games get added to the menu over time — each new one is just a new
 entry in `GameMenuView.swift`.
