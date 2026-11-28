@@ -8,6 +8,11 @@
     <string>$(CURRENT_PROJECT_VERSION)</string>
     <key>CFBundleIconName</key>
     <string>AppIcon</string>
+    <key>UIApplicationSceneManifest</key>
+    <dict>
+        <key>UIApplicationSupportsMultipleScenes</key>
+        <false/>
+    </dict>
     <key>UILaunchScreen</key>
     <dict/>
     <key>UISupportedInterfaceOrientations</key>
