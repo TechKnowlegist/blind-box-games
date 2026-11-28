@@ -21,10 +21,13 @@ final class BubblesEngine: ObservableObject {
     static let warningThreshold: Int = 5
     static let targetBubbleCount = 4
     static let bubbleLifespanRange: ClosedRange<Double> = 4...9
-    static let sensingRadius: CGFloat = 130
     static let popRadius: CGFloat = 36
-    static let minTickInterval: Double = 0.05
-    static let maxTickInterval: Double = 0.55
+    // The haptic "you're on it" signal is a rapid, fixed-rate train of
+    // strong taps fired only within popRadius — no gradient, no weaker
+    // ticks at a distance. Anything less than this felt nothing at all,
+    // which was the point: a tap now always means you're actually standing
+    // on a poppable spot, never a misleading "warmer" hint outside it.
+    static let proximityTapInterval: Double = 0.09
     // Lifting your finger just pauses the search — it marks a spot. A
     // separate, quick follow-up tap near that same spot within this window
     // is what actually confirms the pop, matching the original's two-step
@@ -52,7 +55,7 @@ final class BubblesEngine: ObservableObject {
 
     func presentIntro() {
         phase = .intro
-        speech.speak("Bubbles. Drag your finger around the screen. The buzzing gets stronger the closer you are to a bubble. Lift your finger, then tap that same spot to pop it. Each pop adds a second to your time. You have thirty seconds. Starting now.")
+        speech.speak("Bubbles. Drag your finger around the screen. You'll feel a burst of taps the instant you're right on a bubble. Lift your finger, then tap that same spot to pop it. Each pop adds a second to your time. You have thirty seconds. Starting now.")
     }
 
     func startRound(in size: CGSize) {
@@ -75,14 +78,18 @@ final class BubblesEngine: ObservableObject {
     func updateFinger(at point: CGPoint) {
         guard phase == .playing, let nearest = nearestBubble(to: point) else { return }
         let distance = hypot(nearest.position.x - point.x, nearest.position.y - point.y)
-        guard distance <= Self.sensingRadius else { return }
+        guard distance <= Self.popRadius else {
+            // Reset so the train starts immediately the next time the
+            // finger actually re-enters range, instead of waiting out
+            // whatever was left of the interval from last time.
+            timeSinceLastProximityTick = .infinity
+            return
+        }
 
-        let closeness = 1 - Double(distance / Self.sensingRadius)
         timeSinceLastProximityTick += 1.0 / 60.0
-        let requiredInterval = Self.maxTickInterval - (Self.maxTickInterval - Self.minTickInterval) * closeness
-        if timeSinceLastProximityTick >= requiredInterval {
+        if timeSinceLastProximityTick >= Self.proximityTapInterval {
             timeSinceLastProximityTick = 0
-            haptics.playProximityTick(normalizedCloseness: closeness)
+            haptics.playProximityTick()
         }
     }
 

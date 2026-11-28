@@ -15,6 +15,10 @@ struct RootTabView: View {
                 .tabItem {
                     Label("Settings", systemImage: "gearshape.fill")
                 }
+            ToolsHomeView()
+                .tabItem {
+                    Label("Tools", systemImage: "wrench.and.screwdriver.fill")
+                }
         }
         .tint(AppAccent.color)
     }

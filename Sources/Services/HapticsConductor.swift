@@ -1,8 +1,5 @@
 import CoreHaptics
 
-// Short haptic transients rather than a continuous rumble — easier to make
-// reliable than real-time parameter curves, and the varying intensity/
-// sharpness as the finger nears a bubble still reads clearly as "hot/cold".
 final class HapticsConductor {
     private var engine: CHHapticEngine?
     private let supportsHaptics: Bool
@@ -23,10 +20,12 @@ final class HapticsConductor {
         }
     }
 
-    func playProximityTick(normalizedCloseness: Double) {
-        let intensity = Float(0.2 + 0.8 * normalizedCloseness)
-        let sharpness = Float(0.2 + 0.6 * normalizedCloseness)
-        playTransient(intensity: intensity, sharpness: sharpness)
+    // A single strong, sharp tap in the rapid-fire train Bubbles plays while
+    // a finger is actually within pop range — deliberately binary (full
+    // strength or nothing) rather than fading in with distance, so a felt
+    // tap always means "you can pop here right now," never a false lead.
+    func playProximityTick() {
+        playTransient(intensity: 1.0, sharpness: 0.8)
     }
 
     func playPop() {
