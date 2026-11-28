@@ -41,6 +41,16 @@ final class SoundEffects {
         playTone(startFrequency: 300, endFrequency: 120, duration: 0.3)
     }
 
+    // A distinct two-note rising "ta-da" — deliberately different from
+    // playSuccess() (used for ordinary in-round positive moments) so a new
+    // personal best stands out as something bigger.
+    func playNewRecord() {
+        playTone(startFrequency: 600, endFrequency: 900, duration: 0.15, volume: 0.5)
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.12) { [weak self] in
+            self?.playTone(startFrequency: 900, endFrequency: 1400, duration: 0.22, volume: 0.55)
+        }
+    }
+
     func playBeep(frequency: Double = 700, duration: Double = 0.08, pan: Float = 0, volume: Float = 0.4) {
         playTone(startFrequency: frequency, endFrequency: frequency, duration: duration, pan: pan, volume: volume)
     }

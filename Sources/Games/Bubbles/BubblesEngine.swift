@@ -174,8 +174,8 @@ final class BubblesEngine: ObservableObject {
         armedPopLocation = nil
         armedPopExpiresAt = nil
         phase = .finished
-        HighScoreStore.shared.submit(Double(score), for: .bubbles)
-        finalAnnouncement = "Time's up. You popped \(score) bubble\(score == 1 ? "" : "s")."
+        let isNewBest = HighScoreStore.shared.submit(Double(score), for: .bubbles)
+        finalAnnouncement = "Time's up. You popped \(score) bubble\(score == 1 ? "" : "s")." + (isNewBest ? " New best!" : "")
         speech.speak(finalAnnouncement)
     }
 

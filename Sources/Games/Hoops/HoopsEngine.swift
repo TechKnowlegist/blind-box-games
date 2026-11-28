@@ -86,8 +86,8 @@ final class HoopsEngine: ObservableObject {
         displayTimer?.cancel()
         phase = .finished
         sounds.playFailure()
-        HighScoreStore.shared.submit(Double(streak), for: .hoops)
-        finalAnnouncement = "Missed. You made \(streak) in a row."
+        let isNewBest = HighScoreStore.shared.submit(Double(streak), for: .hoops)
+        finalAnnouncement = "Missed. You made \(streak) in a row." + (isNewBest ? " New best!" : "")
         speech.speak(finalAnnouncement)
     }
 }

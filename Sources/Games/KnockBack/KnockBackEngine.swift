@@ -135,8 +135,8 @@ final class KnockBackEngine: ObservableObject {
         phase = .finished
         sounds.playFailure()
         let roundsSurvived = roundLength - Self.startingLength
-        HighScoreStore.shared.submit(Double(roundsSurvived), for: .knockBack)
-        finalAnnouncement = "Game over. You matched \(roundsSurvived) rhythm\(roundsSurvived == 1 ? "" : "s")."
+        let isNewBest = HighScoreStore.shared.submit(Double(roundsSurvived), for: .knockBack)
+        finalAnnouncement = "Game over. You matched \(roundsSurvived) rhythm\(roundsSurvived == 1 ? "" : "s")." + (isNewBest ? " New best!" : "")
         speech.speak(finalAnnouncement)
     }
 }

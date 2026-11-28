@@ -70,6 +70,8 @@ final class HighScoreStore: ObservableObject {
 
     private let defaults = UserDefaults.standard
     private let keyPrefix = "bbg.highscore."
+    private let sounds = SoundEffects()
+    private let haptics = HapticsConductor()
 
     private init() {
         for game in GameID.allCases {
@@ -91,6 +93,8 @@ final class HighScoreStore: ObservableObject {
         guard isBetter else { return false }
         bestScores[game] = raw
         defaults.set(raw, forKey: keyPrefix + game.rawValue)
+        sounds.playNewRecord()
+        haptics.playNewRecord()
         return true
     }
 

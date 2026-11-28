@@ -60,13 +60,13 @@ final class TapTapEngine: ObservableObject {
         timer?.cancel()
         timer = nil
         phase = .finished
-        HighScoreStore.shared.submit(Double(abs(target - tapCount)), for: .tapTap)
+        let isNewBest = HighScoreStore.shared.submit(Double(abs(target - tapCount)), for: .tapTap)
         if tapCount == target {
             sounds.playSuccess()
-            finalAnnouncement = "Exactly \(target). You got it."
+            finalAnnouncement = "Exactly \(target). You got it." + (isNewBest ? " New best!" : "")
         } else {
             sounds.playFailure()
-            finalAnnouncement = "You needed \(target), you tapped \(tapCount). Game over."
+            finalAnnouncement = "You needed \(target), you tapped \(tapCount). Game over." + (isNewBest ? " New best!" : "")
         }
         speech.speak(finalAnnouncement)
     }

@@ -39,6 +39,19 @@ final class HapticsConductor {
         playContinuous(intensity: 1.0, sharpness: 1.0, duration: 0.12)
     }
 
+    // A short escalating triple-tap, distinct from every other haptic in
+    // the app — reserved for "you just beat your own best score," so it's
+    // unmistakable whenever it happens.
+    func playNewRecord() {
+        playTransient(intensity: 0.6, sharpness: 0.5)
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) { [weak self] in
+            self?.playTransient(intensity: 0.8, sharpness: 0.6)
+        }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) { [weak self] in
+            self?.playTransient(intensity: 1.0, sharpness: 0.8)
+        }
+    }
+
     func playTransient(intensity: Float, sharpness: Float) {
         guard supportsHaptics, let engine else { return }
         let event = CHHapticEvent(
