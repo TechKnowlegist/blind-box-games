@@ -32,8 +32,8 @@ struct KnockBackGameView: View {
             Button("Start") { engine.startRound() }
                 .font(.title2.bold())
                 .padding()
-                .background(.white, in: Capsule())
-                .foregroundStyle(.black)
+                .buttonStyle(.glassProminent)
+                .buttonBorderShape(.capsule)
         }
         .padding()
     }
@@ -86,10 +86,13 @@ struct KnockBackGameView: View {
             Button("Play Again") { engine.startRound() }
                 .font(.title2.bold())
                 .padding()
-                .background(.white, in: Capsule())
-                .foregroundStyle(.black)
+                .buttonStyle(.glassProminent)
+                .buttonBorderShape(.capsule)
             Button("Back to Menu") { dismiss() }
-                .foregroundStyle(.white)
+                .padding(.horizontal, 20)
+                .padding(.vertical, 10)
+                .buttonStyle(.glass)
+                .buttonBorderShape(.capsule)
         }
     }
 }

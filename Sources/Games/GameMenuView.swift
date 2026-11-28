@@ -60,18 +60,35 @@ struct GameMenuView: View {
 
     var body: some View {
         NavigationStack {
-            List(games) { game in
-                NavigationLink(destination: game.destination) {
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text(game.title)
-                            .font(.headline)
-                        Text(game.subtitle)
-                            .font(.subheadline)
-                            .foregroundStyle(.secondary)
+            ScrollView {
+                LazyVStack(spacing: 14) {
+                    ForEach(games) { game in
+                        NavigationLink(destination: game.destination) {
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text(game.title)
+                                    .font(.headline)
+                                Text(game.subtitle)
+                                    .font(.subheadline)
+                                    .foregroundStyle(.secondary)
+                            }
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .padding(.vertical, 10)
+                            .padding(.horizontal, 16)
+                        }
+                        .buttonStyle(.glass)
+                        .buttonBorderShape(.roundedRectangle(radius: 20))
                     }
-                    .padding(.vertical, 6)
                 }
+                .padding()
             }
+            .background(
+                LinearGradient(
+                    colors: [Color.black, Color(red: 0.03, green: 0.14, blue: 0.11)],
+                    startPoint: .top,
+                    endPoint: .bottom
+                )
+                .ignoresSafeArea()
+            )
             .navigationTitle("Blind Box Games")
         }
     }
