@@ -64,6 +64,7 @@ final class SoundEffects {
         let frameCount = AVAudioFrameCount(sampleRate * duration)
         guard let buffer = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: frameCount) else { return }
 
+        let scaledVolume = volume * Float(SettingsValues.soundVolume)
         buffer.frameLength = frameCount
         let channel = buffer.floatChannelData![0]
         for frame in 0..<Int(frameCount) {
@@ -71,7 +72,7 @@ final class SoundEffects {
             let progress = t / duration
             let frequency = startFrequency + (endFrequency - startFrequency) * progress
             let envelope = Float(1.0 - progress)
-            channel[frame] = Float(sin(2 * Double.pi * frequency * t)) * envelope * volume
+            channel[frame] = Float(sin(2 * Double.pi * frequency * t)) * envelope * scaledVolume
         }
         schedule(buffer, pan: pan)
     }
@@ -83,6 +84,7 @@ final class SoundEffects {
         let frameCount = AVAudioFrameCount(sampleRate * duration)
         guard let buffer = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: frameCount) else { return }
 
+        let scaledVolume = volume * Float(SettingsValues.soundVolume)
         buffer.frameLength = frameCount
         let channel = buffer.floatChannelData![0]
         for frame in 0..<Int(frameCount) {
@@ -91,7 +93,7 @@ final class SoundEffects {
             let envelope = Float(exp(-6.0 * progress))
             let fundamental = Float(sin(2 * Double.pi * frequency * t))
             let overtone = Float(sin(2 * Double.pi * frequency * 2 * t)) * 0.3
-            channel[frame] = (fundamental + overtone) * envelope * volume
+            channel[frame] = (fundamental + overtone) * envelope * scaledVolume
         }
         schedule(buffer, pan: pan)
     }

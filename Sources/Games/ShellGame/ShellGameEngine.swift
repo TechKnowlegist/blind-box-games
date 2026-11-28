@@ -88,6 +88,7 @@ final class ShellGameEngine: ObservableObject {
         } else {
             sounds.playFailure()
             phase = .finished
+            HighScoreStore.shared.submit(Double(score), for: .shellGame)
             finalAnnouncement = "Wrong — it was \(ballZone.spokenName). You got \(score) right in a row."
             speech.speak(finalAnnouncement)
         }

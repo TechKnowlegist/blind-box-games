@@ -86,6 +86,7 @@ final class HeartbeatEngine: ObservableObject {
             finalAnnouncement = "Too early. The rhythm hadn't changed yet."
         } else if let reactionTime {
             sounds.playSuccess()
+            HighScoreStore.shared.submit(reactionTime, for: .heartbeat)
             finalAnnouncement = String(format: "%.2f seconds.", reactionTime)
         }
         speech.speak(finalAnnouncement)

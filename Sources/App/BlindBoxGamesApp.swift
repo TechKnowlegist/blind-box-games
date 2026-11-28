@@ -4,7 +4,7 @@ import SwiftUI
 struct BlindBoxGamesApp: App {
     var body: some Scene {
         WindowGroup {
-            GameMenuView()
+            RootTabView()
         }
     }
 }

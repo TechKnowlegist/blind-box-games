@@ -60,6 +60,7 @@ final class TapTapEngine: ObservableObject {
         timer?.cancel()
         timer = nil
         phase = .finished
+        HighScoreStore.shared.submit(Double(abs(target - tapCount)), for: .tapTap)
         if tapCount == target {
             sounds.playSuccess()
             finalAnnouncement = "Exactly \(target). You got it."

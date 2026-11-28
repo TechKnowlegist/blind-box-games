@@ -45,7 +45,7 @@ final class HapticsConductor {
         let event = CHHapticEvent(
             eventType: .hapticTransient,
             parameters: [
-                CHHapticEventParameter(parameterID: .hapticIntensity, value: intensity),
+                CHHapticEventParameter(parameterID: .hapticIntensity, value: scaledIntensity(intensity)),
                 CHHapticEventParameter(parameterID: .hapticSharpness, value: sharpness),
             ],
             relativeTime: 0
@@ -58,13 +58,19 @@ final class HapticsConductor {
         let event = CHHapticEvent(
             eventType: .hapticContinuous,
             parameters: [
-                CHHapticEventParameter(parameterID: .hapticIntensity, value: intensity),
+                CHHapticEventParameter(parameterID: .hapticIntensity, value: scaledIntensity(intensity)),
                 CHHapticEventParameter(parameterID: .hapticSharpness, value: sharpness),
             ],
             relativeTime: 0,
             duration: duration
         )
         play(event)
+    }
+
+    // The Settings tab's Haptic Intensity slider — read fresh on every
+    // play rather than cached, so a change takes effect immediately.
+    private func scaledIntensity(_ intensity: Float) -> Float {
+        intensity * Float(SettingsValues.hapticIntensity)
     }
 
     private func play(_ event: CHHapticEvent) {

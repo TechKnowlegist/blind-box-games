@@ -75,6 +75,7 @@ final class EchoHallwayEngine: ObservableObject {
         phase = .finished
         sounds.playFailure()
         haptics.playTransient(intensity: 1.0, sharpness: 1.0)
+        HighScoreStore.shared.submit(Double(segmentsPassed), for: .echoHallway)
         finalAnnouncement = "You walked \(segmentsPassed) hallway\(segmentsPassed == 1 ? "" : "s")."
         speech.speak(finalAnnouncement)
     }

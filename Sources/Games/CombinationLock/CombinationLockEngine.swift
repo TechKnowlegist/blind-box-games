@@ -101,6 +101,7 @@ final class CombinationLockEngine: ObservableObject {
     private func endRound() {
         phase = .finished
         let elapsed = Date().timeIntervalSince(startedAt)
+        HighScoreStore.shared.submit(elapsed, for: .combinationLock)
         finalAnnouncement = String(format: "Safe open. %.1f seconds.", elapsed)
         speech.speak(finalAnnouncement)
     }

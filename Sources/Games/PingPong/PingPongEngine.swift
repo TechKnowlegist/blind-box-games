@@ -121,6 +121,7 @@ final class PingPongEngine: ObservableObject {
         awaitingReturn = false
         phase = .finished
         sounds.playFailure()
+        HighScoreStore.shared.submit(Double(streak), for: .pingPong)
         finalAnnouncement = "Game over. You rallied \(streak) in a row."
         speech.speak(finalAnnouncement)
     }
