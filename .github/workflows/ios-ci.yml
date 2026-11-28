@@ -12,7 +12,12 @@ permissions:
 
 jobs:
   build-simulator:
-    runs-on: macos-15
+    # Apps built with Xcode 26's SDK get locked into a small fixed-size
+    # "compatibility mode" window on a device running iOS 27+ (confirmed by
+    # an Apple DTS engineer on the developer forums — it's purely tied to
+    # the SDK the app was built with, no Info.plist key controls it).
+    # macos-15 only ships Xcode 26.3, so it can never build past that.
+    runs-on: xcode-27
     steps:
       - uses: actions/checkout@v4
 
@@ -82,7 +87,7 @@ jobs:
   # rolling "latest" GitHub Release, so AltStore on your phone can see new
   # builds as they land.
   build-device-ipa:
-    runs-on: macos-15
+    runs-on: xcode-27
     steps:
       - uses: actions/checkout@v4
 
